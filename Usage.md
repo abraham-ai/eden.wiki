@@ -96,7 +96,7 @@ from eden.block import BaseBlock
 eden_block = BaseBlock(progress = True)
 ```
 
-and then you can update progress with `config['__progress__'].update(1/10)`
+and then you can update progress with `config.progress.update(1/10)`
 
 ```python
 @eden_block.run(args = my_args, progress = True)
@@ -104,7 +104,7 @@ def do_something(config):
     num_iterations = 10
 
     for i in range(num_iterations):
-        config['__progress__'].update(1/num_iterations)  ## updating progress
+        config.progress.update(1/num_iterations)  ## updating progress
   
     return {
        'message': 'hello there!'
